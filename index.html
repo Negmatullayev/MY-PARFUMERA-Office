@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💎 Abubakr Premium Parfum Shop - Eng Yaxshi Parfumlar</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="loadingScreen" class="loading-screen">
+        <div class="spinner"></div>
+        <p>MY PARFUMERA Sayti Yuklanmoqda...</p>
+    </div>
+
+    <div id="loginPage" class="login-page">
+        <div class="login-container">
+            <div class="login-box">
+                <div class="login-header">
+                    <h1>💎 Abubakr Parfum</h1>
+                    <p>Premium Xush Parfum Do'koni</p>
+                </div>
+
+                <div class="login-form">
+                    <div class="form-group">
+                        <label><i class="fas fa-phone"></i> Telefon Raqam</label>
+                        <input type="tel" id="phoneInput" placeholder="+998 (00) 000-00-00" maxlength="13">
+                        <span id="phoneError" class="error-message"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Ism</label>
+                        <input type="text" id="nameInput" placeholder="Ismingizni kiriting">
+                        <span id="nameError" class="error-message"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="emailInput" placeholder="email@example.com">
+                        <span id="emailError" class="error-message"></span>
+                    </div>
+
+                    <button class="login-btn" onclick="validateAndLogin()">
+                        <i class="fas fa-sign-in-alt"></i> Kirish
+                    </button>
+
+                    <div class="login-footer">
+                        <p>Biz ham Instagram, Telegram va WhatsApp da mavjudmiz!</p>
+                        <div class="social-icons">
+                            <a href="https://www.instagram.com/abubakr010271/" class="social-icon"><i class="fab fa-instagram"></i></a>
+                            <a href="https://t.me/N_Abubakr" class="social-icon"><i class="fab fa-telegram"></i></a>
+                            <a href="https://wa.me/+998200062046" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="shopPage" class="shop-page" style="display:none;">
+
+        <header class="header">
+            <div class="header-top">
+                <div class="logo">
+                    <i class="fas fa-gem"></i>
+                    <span>Abubakr Parfum</span>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="🔍 Parfumera qidirish..." onkeyup="searchProducts()">
+                    <button onclick="searchProducts()"><i class="fas fa-search"></i></button>
+                </div>
+
+                <div class="header-actions">
+                    <button class="action-btn" onclick="openNotifications()" title="Bildirishnomalar">
+                        <i class="fas fa-bell"></i>
+                        <span id="notificationBadge" class="badge">0</span>
+                    </button>
+                    <button class="action-btn" onclick="openFavorites()" title="Sevimlilar">
+                        <i class="fas fa-heart"></i>
+                        <span id="favoritesBadge" class="badge">0</span>
+                    </button>
+                    <button class="action-btn" onclick="openCart()" title="Savatcha">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cartBadge" class="badge">0</span>
+                    </button>
+                    <button class="action-btn" onclick="openProfile()" title="Profil">
+                        <i class="fas fa-user-circle"></i>
+                    </button>
+                </div>
+            </div>
+
+            <nav class="header-nav">
+                <button class="nav-btn active" onclick="filterByCategory('all')">Hammasi</button>
+                <button class="nav-btn" onclick="filterByCategory('erkak')">👨 Erkak</button>
+                <button class="nav-btn" onclick="filterByCategory('ayol')">👩 Ayol</button>
+                <button class="nav-btn" onclick="filterByCategory('unisex')">👥 Unisex</button>
+                <button class="nav-btn" onclick="filterByCategory('lux')">👑 Lux</button>
+                <button class="nav-btn" onclick="filterByCategory('yangi')">✨ Yangi</button>
+            </nav>
+        </header>
+
+        <div class="main-container">
+
+            <aside class="sidebar">
+                <div class="filter-section">
+                    <h3><i class="fas fa-filter"></i> Filtrlar</h3>
+
+                    <div class="filter-item">
+                        <h4>💰 Narx</h4>
+                        <input type="range" id="priceRange" min="0" max="5000000" value="5000000" onchange="filterByPrice()">
+                        <div class="price-display">
+                            <span>0 so'm</span> - <span id="priceValue">5000000 so'm</span>
+                        </div>
+                    </div>
+
+                    <div class="filter-item">
+                        <h4>⭐ Reyting</h4>
+                        <label><input type="checkbox" value="5" onchange="filterByRating()"> <i class="fas fa-star"></i> 5 yulduz</label>
+                        <label><input type="checkbox" value="4" onchange="filterByRating()"> <i class="fas fa-star"></i> 4+ yulduz</label>
+                        <label><input type="checkbox" value="3" onchange="filterByRating()"> <i class="fas fa-star"></i> 3+ yulduz</label>
+                    </div>
+
+                    <div class="filter-item">
+                        <h4>🏷️ Brend</h4>
+                        <label><input type="checkbox" value="dior" onchange="filterByBrand()"> Dior</label>
+                        <label><input type="checkbox" value="chanel" onchange="filterByBrand()"> Chanel</label>
+                        <label><input type="checkbox" value="versace" onchange="filterByBrand()"> Versace</label>
+                        <label><input type="checkbox" value="gucci" onchange="filterByBrand()"> Gucci</label>
+                        <label><input type="checkbox" value="tomford" onchange="filterByBrand()"> Tom Ford</label>
+                    </div>
+
+                    <div class="filter-item">
+                        <h4>📦 Qolgan</h4>
+                        <label><input type="checkbox" value="instock" onchange="filterByStock()"> Sotuvda bor</label>
+                        <label><input type="checkbox" value="lowstock" onchange="filterByStock()"> Kam qolgan</label>
+                    </div>
+
+                    <div class="filter-item">
+                        <h4>🔄 Saralash</h4>
+                        <select id="sortSelect" onchange="sortProducts()">
+                            <option value="new">Yangilari avval</option>
+                            <option value="price-low">Arzondan qimmatga</option>
+                            <option value="price-high">Qimmatdan arzonaga</option>
+                            <option value="rating">Reytinglar</option>
+                            <option value="popular">Ommabilari</option>
+                        </select>
+                    </div>
+
+                    <button class="clear-filters-btn" onclick="clearAllFilters()">
+                        <i class="fas fa-times"></i> Barcha Filtrlarni O'chirish
+                    </button>
+                </div>
+            </aside>
+
+            <section class="products-section">
+
+                <div class="banner">
+                    <div class="banner-content">
+                        <h2>🎁 Maxsus Taklif</h2>
+                        <p>Eng eng yaxshi parfumlardan 30% chegirma!</p>
+                        <button onclick="applyPromoCode()" class="promo-btn">Chegirma Olish</button>
+                    </div>
+                </div>
+
+                <div class="breadcrumb">
+                    <span onclick="filterByCategory('all')">Bosh sahifa</span>
+                    <i class="fas fa-chevron-right"></i>
+                    <span id="currentCategory">Mahsulotlar</span>
+                </div>
+
+                <div class="products-grid" id="productsGrid"></div>
+
+                <div id="productsLoading" class="loading" style="display:none;">
+                    <div class="spinner-small"></div>
+                    <p>Yuklanmoqda...</p>
+                </div>
+
+                <div id="noProducts" class="no-products" style="display:none;">
+                    <i class="fas fa-inbox"></i>
+                    <p>Hech qanday mahsulot topilmadi!</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeProductModal()"><i class="fas fa-times"></i></button>
+            <div id="productModalBody"></div>
+        </div>
+    </div>
+
+    <div id="cartModal" class="modal">
+        <div class="modal-content modal-large">
+            <button class="modal-close" onclick="closeCartModal()"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <h2><i class="fas fa-shopping-cart"></i> Savatcha</h2>
+            </div>
+            <div id="cartModalBody" class="cart-modal-body">
+            </div>
+        </div>
+    </div>
+
+    <div id="favoritesModal" class="modal">
+        <div class="modal-content modal-large">
+            <button class="modal-close" onclick="closeFavoritesModal()"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <h2><i class="fas fa-heart"></i> Sevimlilar</h2>
+            </div>
+            <div id="favoritesModalBody" class="favorites-modal-body">
+            </div>
+        </div>
+    </div>
+
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeProfileModal()"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <h2><i class="fas fa-user"></i> Mening Profilim</h2>
+            </div>
+            <div id="profileModalBody" class="profile-modal-body">
+            </div>
+        </div>
+    </div>
+
+    <div id="notificationsModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeNotificationsModal()"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <h2><i class="fas fa-bell"></i> Bildirishnomalar</h2>
+            </div>
+            <div id="notificationsModalBody" class="notifications-modal-body">
+            </div>
+        </div>
+    </div>
+
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeCheckoutModal()"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <h2><i class="fas fa-credit-card"></i> Buyurtmani Rasmiylashtirish</h2>
+            </div>
+            <div id="checkoutModalBody" class="checkout-modal-body">
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>📞 Bog'lanish</h4>
+                <p>Telefon: +998 (20) 006-20-46</p>
+                <p>Email: abubakrnigmatullayev56@gmail.com</p>
+                <p>Manzil: Namangan , O'zbekiston</p>
+            </div>
+            <div class="footer-column">
+                <h4>🔗 Havolalar</h4>
+                <ul>
+                    <li><a href="#" onclick="return false;">Bosh sahifa</a></li>
+                    <li><a href="#" onclick="return false;">Shartlar</a></li>
+                    <li><a href="#" onclick="return false;">Maxfiylik</a></li>
+                    <li><a href="#" onclick="return false;">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>🌍 Ijtimoiy Tarmoqlar zakaz uchun</h4>
+                <div class="footer-socials">
+                    <a href="https://www.instagram.com/abubakr010271/"><i class="fab fa-facebook"></i></a>
+                    <a href="https://www.instagram.com/abubakr010271/"><i class="fab fa-instagram"></i></a>
+                    <a href="https://t.me/N_Abubakr"><i class="fab fa-telegram"></i></a>
+                    <a href="https://t.me/Parfumera_Rasmiy"><i class="fab fa-telegram"></i>k</a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>💳 To'lov Usullari</h4>
+                <div class="payment-methods">
+                    <span><i class="fas fa-credit-card"> Beepul</i></span>
+                    <span><i class="fas fa-credit-card"> Uzum</i></span>
+                    <!-- <span><i class="fab fa-paypal"></i></span>
+                    <span><i class="fab fa-apple"></i></span> -->
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Abubakr Premium Parfum Shop. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+</body>
+</html>
